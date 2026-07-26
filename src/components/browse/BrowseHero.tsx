@@ -26,7 +26,7 @@ export function BrowseHero({
         <div className="mx-auto max-w-3xl text-center">
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
             Discover Digital{" "}
-            <span className="bg-gradient-to-r from-brand-600 to-brand-700 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand-600 to-brand-900 bg-clip-text text-transparent">
               Knowledge
             </span>
           </h1>

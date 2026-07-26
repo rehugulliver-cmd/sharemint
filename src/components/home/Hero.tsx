@@ -16,14 +16,14 @@ export function Hero() {
             ShareMint — the premium digital guide marketplace
           </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl sm:leading-tight">
+          <h1 className="sm-heading-display">
             Turn Knowledge{" "}
-            <span className="bg-gradient-to-r from-brand-600 to-brand-700 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand-600 to-brand-900 bg-clip-text text-transparent">
               Into Income
             </span>
           </h1>
 
-          <p className="mt-6 text-lg leading-relaxed text-slate-600 sm:text-xl">
+          <p className="sm-text-body mt-6 text-lg sm:text-xl">
             Buy, sell and promote premium digital guides.
           </p>
 

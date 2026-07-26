@@ -2,36 +2,68 @@
 @source "../**/*.{js,ts,jsx,tsx}";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-
-  /* ShareMint brand palette */
-  --brand-50: #ecfdf5;
-  --brand-100: #d1fae5;
-  --brand-200: #a7f3d0;
-  --brand-300: #6ee7b7;
-  --brand-400: #34d399;
-  --brand-500: #10b981;
-  --brand-600: #059669;
-  --brand-700: #047857;
-  --brand-800: #065f46;
-  --brand-900: #064e3b;
-  --brand-950: #022c22;
+  /* Core palette — ShareMint green system */
+  --brand-50: #f0fdf4;
+  --brand-100: #dcfce7;
+  --brand-200: #bbf7d0;
+  --brand-300: #86efac;
+  --brand-400: #4ade80;
+  --brand-500: #22c55e;
+  --brand-600: #16a34a;
+  --brand-700: #15803d;
+  --brand-800: #166534;
+  --brand-900: #14532d;
+  --brand-950: #052e16;
 
   /* Semantic tokens */
-  --primary: var(--brand-600);
-  --primary-hover: var(--brand-500);
-  --primary-dark: var(--brand-700);
-  --primary-light: var(--brand-100);
-  --accent: var(--brand-400);
-  --success: var(--brand-600);
-  --focus-ring: var(--brand-500);
+  --primary: #16a34a;
+  --primary-hover: #15803d;
+  --primary-dark: #14532d;
+  --primary-light: #dcfce7;
+  --accent: #4ade80;
+  --success: #16a34a;
+  --focus-ring: #4ade80;
+
+  --background: #ffffff;
+  --background-secondary: #f8fafc;
+  --foreground: #111827;
+  --border: #e5e7eb;
+
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-light: #fef2f2;
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --tracking-tight: -0.025em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+
+  /* Spacing scale (px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-card-hover: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-button: 0 1px 2px 0 rgb(22 163 74 / 0.15);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-border: var(--border);
+  --font-sans: var(--font-sans);
 
   --color-brand-50: var(--brand-50);
   --color-brand-100: var(--brand-100);
@@ -52,15 +84,92 @@
   --color-accent: var(--accent);
   --color-success: var(--success);
   --color-focus: var(--focus-ring);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-light: var(--danger-light);
+
+  --radius-card: 1rem;
+  --radius-button: 0.75rem;
+  --radius-input: 0.75rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  line-height: var(--leading-normal);
 }
 
 ::selection {
-  background-color: var(--brand-100);
-  color: var(--brand-900);
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+@layer components {
+  .sm-card {
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    background: var(--background);
+    box-shadow: var(--shadow-card);
+  }
+
+  .sm-input {
+    height: 2.75rem;
+    width: 100%;
+    border-radius: var(--radius-input);
+    border: 1px solid var(--border);
+    background: var(--background);
+    padding-inline: var(--space-4);
+    font-size: 0.875rem;
+    color: var(--foreground);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .sm-input::placeholder {
+    color: #9ca3af;
+  }
+
+  .sm-input:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(74 222 128 / 0.2);
+  }
+
+  .sm-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+  }
+
+  .sm-heading-display {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+    color: var(--foreground);
+  }
+
+  .sm-heading-section {
+    font-size: clamp(1.875rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+    color: var(--foreground);
+  }
+
+  .sm-text-body {
+    font-size: 1rem;
+    line-height: var(--leading-relaxed);
+    color: #4b5563;
+  }
+
+  .sm-text-eyebrow {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--primary);
+  }
 }

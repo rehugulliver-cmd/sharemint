@@ -26,12 +26,12 @@ export function AuthShell({ children }: AuthShellProps) {
               fill="none"
               aria-hidden="true"
             >
-              <circle cx="80" cy="100" r="60" fill="#34d399" fillOpacity="0.35" />
-              <circle cx="200" cy="80" r="45" fill="#6ee7b7" fillOpacity="0.25" />
-              <circle cx="320" cy="120" r="55" fill="#10b981" fillOpacity="0.3" />
+              <circle cx="80" cy="100" r="60" fill="#4ADE80" fillOpacity="0.35" />
+              <circle cx="200" cy="80" r="45" fill="#86EFAC" fillOpacity="0.25" />
+              <circle cx="320" cy="120" r="55" fill="#16A34A" fillOpacity="0.3" />
               <path
                 d="M120 140h160M160 100l40 40-40 40"
-                stroke="#ecfdf5"
+                stroke="#DCFCE7"
                 strokeWidth="8"
                 strokeLinecap="round"
                 strokeLinejoin="round"

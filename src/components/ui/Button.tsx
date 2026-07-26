@@ -4,7 +4,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { isValidInternalRoute } from "@/lib/routes";
 
-type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -16,12 +16,15 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-600 text-white shadow-md shadow-brand-600/20 hover:bg-brand-500 hover:shadow-lg hover:shadow-brand-600/30",
+    "bg-brand-600 text-white shadow-[var(--shadow-button)] hover:bg-brand-700 hover:shadow-md",
   secondary:
-    "bg-white text-slate-900 ring-1 ring-slate-200 shadow-sm hover:bg-slate-50 hover:ring-slate-300",
+    "bg-white text-brand-600 ring-1 ring-brand-600 shadow-sm hover:bg-brand-50",
   outline:
-    "bg-transparent text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 hover:ring-slate-400",
-  ghost: "bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+    "bg-transparent text-foreground ring-1 ring-border hover:bg-background-secondary",
+  ghost:
+    "bg-transparent text-slate-600 hover:bg-background-secondary hover:text-foreground",
+  danger:
+    "bg-danger text-white shadow-sm hover:bg-danger-hover",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -43,7 +46,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
     variantStyles[variant],
     sizeStyles[size],
     comingSoon && "cursor-not-allowed opacity-75",

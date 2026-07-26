@@ -3,18 +3,12 @@
 import { useState } from "react";
 import { MoreHorizontal, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Badge, guideStatusBadgeVariant } from "@/components/ui/Badge";
 import { DashboardCard } from "./DashboardCard";
 import type { CreatorGuide } from "./types";
 
 type GuidesTableProps = {
   guides: CreatorGuide[];
-};
-
-const statusStyles: Record<CreatorGuide["status"], string> = {
-  Published:
-    "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-400",
-  Draft: "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-400",
-  Archived: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400",
 };
 
 export function GuidesTable({ guides }: GuidesTableProps) {
@@ -84,14 +78,9 @@ export function GuidesTable({ guides }: GuidesTableProps) {
                   </span>
                 </td>
                 <td className="py-4 pr-4">
-                  <span
-                    className={cn(
-                      "inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold",
-                      statusStyles[guide.status],
-                    )}
-                  >
+                  <Badge variant={guideStatusBadgeVariant(guide.status)}>
                     {guide.status}
-                  </span>
+                  </Badge>
                 </td>
                 <td className="relative py-4">
                   <button

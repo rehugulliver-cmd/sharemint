@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { focusRing } from "@/lib/design-tokens";
 
 type AuthFieldProps = React.InputHTMLAttributes<HTMLInputElement> & {
   label: string;
@@ -10,22 +11,21 @@ export function AuthField({ label, error, className, id, ...props }: AuthFieldPr
 
   return (
     <div>
-      <label
-        htmlFor={fieldId}
-        className="mb-1.5 block text-sm font-medium text-slate-700"
-      >
+      <label htmlFor={fieldId} className="sm-label">
         {label}
       </label>
       <input
         id={fieldId}
         className={cn(
-          "h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 shadow-sm transition-all placeholder:text-slate-400 focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20",
-          error && "border-rose-300 focus:border-rose-300 focus:ring-rose-500/20",
+          "sm-input",
+          focusRing,
+          error &&
+            "border-red-300 focus:border-red-400 focus:ring-red-400/20",
           className,
         )}
         {...props}
       />
-      {error && <p className="mt-1.5 text-xs text-rose-600">{error}</p>}
+      {error && <p className="mt-1.5 text-xs text-danger">{error}</p>}
     </div>
   );
 }
@@ -46,18 +46,12 @@ export function AuthSelect({
 
   return (
     <div>
-      <label
-        htmlFor={fieldId}
-        className="mb-1.5 block text-sm font-medium text-slate-700"
-      >
+      <label htmlFor={fieldId} className="sm-label">
         {label}
       </label>
       <select
         id={fieldId}
-        className={cn(
-          "h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 shadow-sm transition-all focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20",
-          className,
-        )}
+        className={cn("sm-input", focusRing, className)}
         {...props}
       >
         {options.map((option) => (

@@ -36,17 +36,32 @@ Site name, metadata, and SEO constants live in `src/lib/branding.ts`. Logo compo
 
 ### Color system
 
-ShareMint brand colors are defined as CSS variables in `src/app/globals.css` and exposed to Tailwind as `brand-*` utilities:
+ShareMint brand colors are defined as CSS variables in `src/app/globals.css` and exposed to Tailwind as utilities. TypeScript constants live in `src/lib/design-tokens.ts`.
 
-| Token | CSS variable | Hex | Usage |
-|-------|--------------|-----|-------|
-| Primary | `--brand-600` | `#059669` | Buttons, links, active states |
-| Primary hover | `--brand-500` | `#10b981` | Hover states |
-| Primary dark | `--brand-700` | `#047857` | Gradients, emphasis |
-| Primary light | `--brand-100` | `#d1fae5` | Backgrounds, badges |
-| Accent | `--brand-400` | `#34d399` | Icons, decorative elements |
-| Success | `--brand-600` | `#059669` | Success messages, status |
-| Focus ring | `--brand-500` | `#10b981` | Input and button focus |
+| Token | CSS variable | Hex | Tailwind |
+|-------|--------------|-----|----------|
+| Primary | `--primary` | `#16A34A` | `brand-600` / `primary` |
+| Primary hover | `--primary-hover` | `#15803D` | `brand-700` |
+| Primary dark | `--primary-dark` | `#14532D` | `brand-900` |
+| Primary light | `--primary-light` | `#DCFCE7` | `brand-100` |
+| Accent | `--accent` | `#4ADE80` | `brand-400` |
+| Background | `--background` | `#FFFFFF` | `background` |
+| Secondary bg | `--background-secondary` | `#F8FAFC` | `background-secondary` |
+| Text | `--foreground` | `#111827` | `foreground` |
+| Border | `--border` | `#E5E7EB` | `border` |
+
+### Component library
+
+Shared UI primitives in `src/components/ui/`:
+
+- `Button` — primary, secondary (green border), outline, ghost, danger
+- `Badge` — draft, pending, published, rejected, sales, earnings, etc.
+- `Card` — consistent card shell used by dashboard and marketplace
+- `Logo`, `SectionHeading`, `GuideCard`
+
+### Typography & spacing
+
+Typography utilities (`.sm-heading-display`, `.sm-heading-section`, `.sm-text-body`, `.sm-text-eyebrow`) and input styles (`.sm-input`, `.sm-label`) are defined in `globals.css`. Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64px.
 
 ## Deploy on Vercel
 

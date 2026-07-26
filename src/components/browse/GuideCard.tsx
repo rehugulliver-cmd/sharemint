@@ -17,7 +17,7 @@ export function GuideCard({ guide, className }: GuideCardProps) {
   return (
     <article
       className={cn(
-        "group flex flex-col overflow-hidden rounded-2xl bg-white shadow-md shadow-slate-200/60 ring-1 ring-slate-100 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-slate-300/50",
+        "sm-card group flex flex-col overflow-hidden p-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]",
         className,
       )}
     >

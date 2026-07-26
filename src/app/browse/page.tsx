@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function BrowsePage() {
   return (
-    <main className="min-h-screen bg-slate-50/50">
+    <main className="min-h-screen bg-background-secondary">
       <BrowseContent />
     </main>
   );

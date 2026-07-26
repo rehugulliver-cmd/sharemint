@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/Button";
 
 export function PricingCta() {
   return (
-    <section id="pricing" className="bg-gradient-to-br from-brand-600 to-brand-800 py-24">
+    <section id="pricing" className="bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 py-24">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Ready to turn your knowledge into income?

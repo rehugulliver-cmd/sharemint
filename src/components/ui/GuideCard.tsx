@@ -12,7 +12,7 @@ export function GuideCard({ guide, className }: GuideCardProps) {
   return (
     <article
       className={cn(
-        "group flex flex-col overflow-hidden rounded-2xl bg-white shadow-md shadow-slate-200/60 ring-1 ring-slate-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-300/50",
+        "sm-card group flex flex-col overflow-hidden p-0 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)]",
         className,
       )}
     >
@@ -29,7 +29,7 @@ export function GuideCard({ guide, className }: GuideCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="line-clamp-2 text-lg font-semibold text-slate-900 transition-colors group-hover:text-brand-600">
+        <h3 className="line-clamp-2 text-lg font-semibold text-foreground transition-colors group-hover:text-brand-600">
           {guide.title}
         </h3>
         <p className="mt-1 text-sm text-slate-500">by {guide.author}</p>
