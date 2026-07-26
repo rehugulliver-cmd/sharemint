@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { BookOpen, Twitter, Linkedin, Github } from "lucide-react";
+import { Twitter, Linkedin, Github } from "lucide-react";
+import { Logo } from "@/components/ui/Logo";
 import { ComingSoonLink } from "@/components/ui/ComingSoonLink";
+import { SITE_NAME } from "@/lib/branding";
 
 const footerLinks: Record<string, { label: string; href?: string }[]> = {
   Product: [
@@ -34,21 +36,17 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500">
-                <BookOpen className="h-5 w-5 text-white" />
-              </div>
-              <span className="text-xl font-bold text-white">GuideMarket</span>
-            </Link>
+            <Logo variant="footer" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              The premium marketplace for digital guides. Turn your expertise
-              into income, or discover guides from top creators worldwide.
+              {SITE_NAME} is the premium marketplace for digital guides. Turn
+              your expertise into income, or discover guides from top creators
+              worldwide.
             </p>
             <div className="mt-6 flex gap-3">
               {socialLinks.map(({ icon: Icon, label }) => (
                 <ComingSoonLink
                   key={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 text-slate-400 transition-all duration-200 hover:bg-indigo-600 hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 text-slate-400 transition-all duration-200 hover:bg-brand-600 hover:text-white"
                   aria-label={label}
                 >
                   <Icon className="h-4 w-4" />
@@ -86,7 +84,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 sm:flex-row">
           <p className="text-sm text-slate-500">
-            &copy; {new Date().getFullYear()} GuideMarket. All rights reserved.
+            &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </p>
           <p className="text-sm text-slate-500">
             Built for creators, affiliates, and learners.

@@ -28,7 +28,7 @@ export function CreatorCard({ creator }: CreatorCardProps) {
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-lg font-bold text-slate-900">{creator.name}</h3>
             {creator.verified && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">
                 <BadgeCheck className="h-3.5 w-3.5" />
                 Verified Creator
               </span>

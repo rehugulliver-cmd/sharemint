@@ -71,7 +71,7 @@ export function AffiliatePerformance({ metrics }: AffiliatePerformanceProps) {
           {[40, 55, 45, 70, 60, 85, 75, 90, 65, 80, 95, 88].map((h, i) => (
             <div
               key={i}
-              className="flex-1 rounded-t-md bg-gradient-to-t from-indigo-600 to-indigo-400 opacity-80 transition-all duration-300 hover:opacity-100"
+              className="flex-1 rounded-t-md bg-gradient-to-t from-brand-600 to-brand-400 opacity-80 transition-all duration-300 hover:opacity-100"
               style={{ height: `${h}%` }}
             />
           ))}

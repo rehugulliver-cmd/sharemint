@@ -24,7 +24,7 @@ export function StatsGrid({ stats }: StatsGridProps) {
             className={cn(
               "mt-3 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold",
               stat.direction === "up"
-                ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"
+                ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-400"
                 : "bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-400",
             )}
           >

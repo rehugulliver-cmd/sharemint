@@ -40,7 +40,7 @@ export function DraftGuides({ drafts }: DraftGuidesProps) {
                 </div>
                 <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
                   <div
-                    className="h-full rounded-full bg-indigo-600 transition-all"
+                    className="h-full rounded-full bg-brand-600 transition-all"
                     style={{ width: `${draft.progress}%` }}
                   />
                 </div>

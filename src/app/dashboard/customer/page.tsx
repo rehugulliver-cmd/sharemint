@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/branding";
 
 export const metadata: Metadata = {
-  title: "Customer Dashboard — GuideMarket",
-  description: "Your GuideMarket customer dashboard.",
+  title: "Customer Dashboard",
+  description: `Your ${SITE_NAME} customer dashboard.`,
 };
 
 export default function CustomerDashboardPage() {
@@ -13,7 +14,7 @@ export default function CustomerDashboardPage() {
           Welcome to your dashboard.
         </h1>
         <p className="mt-3 text-slate-600 dark:text-slate-400">
-          Customer account · Mock authentication only
+          Customer account · {SITE_NAME} mock authentication only
         </p>
       </div>
     </main>

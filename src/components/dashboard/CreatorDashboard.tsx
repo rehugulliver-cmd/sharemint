@@ -53,7 +53,7 @@ export function CreatorDashboard() {
         <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
           <Link
             href="/dashboard/creator/upload"
-            className="font-medium text-indigo-600 hover:text-indigo-500"
+            className="font-medium text-brand-600 hover:text-brand-500"
           >
             Upload a new guide
           </Link>

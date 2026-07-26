@@ -32,7 +32,7 @@ export function CategoryChips({
             className={cn(
               "rounded-full px-4 py-2 text-sm font-medium transition-all duration-200",
               isActive
-                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25 hover:bg-indigo-500"
+                ? "bg-brand-600 text-white shadow-md shadow-brand-600/25 hover:bg-brand-500"
                 : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50 hover:ring-slate-300",
             )}
           >

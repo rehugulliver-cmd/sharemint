@@ -39,7 +39,7 @@ export function GuideMetadata({ metadata }: GuideMetadataProps) {
         <ul className="mt-4 space-y-3">
           {metadataItems.map(({ key, label, icon: Icon, value }) => (
             <li key={key} className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
                 <Icon className="h-4 w-4" />
               </span>
               <div>

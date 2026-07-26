@@ -28,7 +28,7 @@ export function LoginForm() {
     saveMockUser({
       firstName: existing?.firstName ?? "User",
       lastName: existing?.lastName ?? "",
-      email: email.trim() || existing?.email || "demo@guidemarket.com",
+      email: email.trim() || existing?.email || "demo@sharemint.com",
       accountType,
     });
 
@@ -52,7 +52,7 @@ export function LoginForm() {
           Welcome Back
         </h1>
         <p className="mt-2 text-slate-600">
-          Sign in to your GuideMarket account
+          Sign in to your ShareMint account
         </p>
       </div>
 
@@ -85,14 +85,14 @@ export function LoginForm() {
               type="checkbox"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
             />
             Remember Me
           </label>
           <button
             type="button"
             onClick={() => window.alert("Password reset is coming soon.")}
-            className="text-sm font-medium text-indigo-600 transition-colors hover:text-indigo-500"
+            className="text-sm font-medium text-brand-600 transition-colors hover:text-brand-500"
           >
             Forgot Password?
           </button>
@@ -127,7 +127,7 @@ export function LoginForm() {
         Don&apos;t have an account?{" "}
         <Link
           href="/signup"
-          className="font-semibold text-indigo-600 transition-colors hover:text-indigo-500"
+          className="font-semibold text-brand-600 transition-colors hover:text-brand-500"
         >
           Sign Up
         </Link>

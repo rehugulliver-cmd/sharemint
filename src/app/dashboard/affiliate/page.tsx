@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/branding";
 
 export const metadata: Metadata = {
-  title: "Affiliate Dashboard — GuideMarket",
-  description: "Your GuideMarket affiliate dashboard.",
+  title: "Affiliate Dashboard",
+  description: `Your ${SITE_NAME} affiliate dashboard.`,
 };
 
 export default function AffiliateDashboardPage() {
@@ -13,7 +14,7 @@ export default function AffiliateDashboardPage() {
           Welcome to your dashboard.
         </h1>
         <p className="mt-3 text-slate-600 dark:text-slate-400">
-          Affiliate account · Mock authentication only
+          Affiliate account · {SITE_NAME} mock authentication only
         </p>
       </div>
     </main>

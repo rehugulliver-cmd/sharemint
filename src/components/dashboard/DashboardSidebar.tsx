@@ -37,7 +37,7 @@ export function DashboardSidebar() {
                 className={cn(
                   "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
                   isActive
-                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25"
+                    ? "bg-brand-600 text-white shadow-md shadow-brand-600/25"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white",
                 )}
               >
@@ -61,7 +61,7 @@ export function DashboardSidebar() {
               className={cn(
                 "inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all",
                 isActive
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-brand-600 text-white"
                   : "bg-white text-slate-600 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-400 dark:ring-slate-800",
               )}
             >

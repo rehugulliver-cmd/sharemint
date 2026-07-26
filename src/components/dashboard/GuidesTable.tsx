@@ -12,7 +12,7 @@ type GuidesTableProps = {
 
 const statusStyles: Record<CreatorGuide["status"], string> = {
   Published:
-    "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400",
+    "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-400",
   Draft: "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-400",
   Archived: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400",
 };
@@ -117,7 +117,7 @@ export function GuidesTable({ guides }: GuidesTableProps) {
                                 `${action} — coming soon. This feature is under development.`,
                               );
                             }}
-                            className="block w-full px-4 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-indigo-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800"
+                            className="block w-full px-4 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-brand-50 hover:text-brand-600 dark:text-slate-300 dark:hover:bg-slate-800"
                           >
                             {action}
                           </button>

@@ -13,7 +13,7 @@ export function LearningOutcomes({ outcomes }: LearningOutcomesProps) {
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {outcomes.map((outcome) => (
           <li key={outcome} className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-600">
               <Check className="h-3 w-3" strokeWidth={3} />
             </span>
             <span className="text-sm leading-relaxed text-slate-700 sm:text-base">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CreatorDashboard } from "@/components/dashboard/CreatorDashboard";
 
 export const metadata: Metadata = {
-  title: "Creator Dashboard — GuideMarket",
+  title: "Creator Dashboard",
   description: "Manage your digital products, sales, and earnings.",
 };
 

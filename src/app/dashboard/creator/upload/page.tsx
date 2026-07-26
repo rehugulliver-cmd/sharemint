@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { UploadGuideForm } from "@/components/dashboard/UploadGuideForm";
 
 export const metadata: Metadata = {
-  title: "Upload Guide — GuideMarket",
+  title: "Upload Guide",
   description: "Upload a new digital guide to your creator store.",
 };
 

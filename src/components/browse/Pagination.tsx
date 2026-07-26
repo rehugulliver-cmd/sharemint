@@ -74,7 +74,7 @@ export function Pagination({
               className={cn(
                 "flex h-10 w-10 items-center justify-center rounded-xl text-sm font-medium transition-all duration-200",
                 currentPage === page
-                  ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25"
+                  ? "bg-brand-600 text-white shadow-md shadow-brand-600/25"
                   : "text-slate-600 hover:bg-slate-100",
               )}
             >

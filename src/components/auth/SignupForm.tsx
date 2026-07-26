@@ -54,7 +54,7 @@ export function SignupForm() {
     const user = {
       firstName: form.firstName.trim() || "User",
       lastName: form.lastName.trim(),
-      email: form.email.trim() || "demo@guidemarket.com",
+      email: form.email.trim() || "demo@sharemint.com",
       accountType: form.accountType,
     };
 
@@ -69,7 +69,7 @@ export function SignupForm() {
           Create Account
         </h1>
         <p className="mt-2 text-slate-600">
-          Join GuideMarket and start your journey
+          Join ShareMint and start your journey
         </p>
       </div>
 
@@ -146,7 +146,7 @@ export function SignupForm() {
             type="checkbox"
             checked={form.acceptTerms}
             onChange={(e) => updateField("acceptTerms", e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
           />
           <span className="text-sm leading-relaxed text-slate-600">
             I accept the Terms of Service and Privacy Policy
@@ -166,7 +166,7 @@ export function SignupForm() {
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-semibold text-indigo-600 transition-colors hover:text-indigo-500"
+          className="font-semibold text-brand-600 transition-colors hover:text-brand-500"
         >
           Login
         </Link>

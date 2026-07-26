@@ -52,7 +52,7 @@ function CheckboxItem({
         type="checkbox"
         checked={checked}
         onChange={onChange}
-        className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+        className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
       />
       {label}
     </label>
@@ -78,7 +78,7 @@ function ToggleItem({
         onClick={onChange}
         className={cn(
           "relative h-6 w-11 rounded-full transition-colors duration-200",
-          checked ? "bg-indigo-600" : "bg-slate-200",
+          checked ? "bg-brand-600" : "bg-slate-200",
         )}
       >
         <span
@@ -117,7 +117,7 @@ function SidebarContent({
             className={cn(
               "rounded-lg px-3 py-2 text-left text-sm transition-colors",
               sort === "newest"
-                ? "bg-indigo-50 font-medium text-indigo-600"
+                ? "bg-brand-50 font-medium text-brand-600"
                 : "text-slate-600 hover:bg-slate-50",
             )}
           >
@@ -129,7 +129,7 @@ function SidebarContent({
             className={cn(
               "rounded-lg px-3 py-2 text-left text-sm transition-colors",
               sort === "best-selling"
-                ? "bg-indigo-50 font-medium text-indigo-600"
+                ? "bg-brand-50 font-medium text-brand-600"
                 : "text-slate-600 hover:bg-slate-50",
             )}
           >
@@ -276,7 +276,7 @@ export function FilterSidebar({
         <SlidersHorizontal className="h-4 w-4" />
         Filters
         {activeFilterCount > 0 && (
-          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-indigo-600 px-1.5 text-xs font-bold text-white">
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1.5 text-xs font-bold text-white">
             {activeFilterCount}
           </span>
         )}
@@ -327,7 +327,7 @@ export function FilterSidebar({
               <button
                 type="button"
                 onClick={onMobileClose}
-                className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
+                className="w-full rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-500"
               >
                 Show Results
               </button>

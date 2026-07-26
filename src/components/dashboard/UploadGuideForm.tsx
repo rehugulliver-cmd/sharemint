@@ -45,7 +45,7 @@ function TextAreaField({
       </label>
       <textarea
         id={fieldId}
-        className="min-h-[120px] w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm transition-all placeholder:text-slate-400 focus:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+        className="min-h-[120px] w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm transition-all placeholder:text-slate-400 focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
         {...props}
       />
     </div>
@@ -68,7 +68,7 @@ function FileField({
       <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
         {label}
       </label>
-      <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 px-6 py-8 transition-all hover:border-indigo-300 hover:bg-indigo-50/50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-indigo-600">
+      <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 px-6 py-8 transition-all hover:border-brand-300 hover:bg-brand-50/50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-brand-600">
         <Upload className="h-8 w-8 text-slate-400" />
         <span className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-300">
           Click to upload
@@ -84,7 +84,7 @@ function FileField({
         />
       </label>
       {fileName && (
-        <p className="mt-2 text-sm text-indigo-600 dark:text-indigo-400">
+        <p className="mt-2 text-sm text-brand-600 dark:text-brand-400">
           Selected: {fileName}
         </p>
       )}
@@ -113,7 +113,7 @@ function ToggleField({
         onClick={() => onChange(!checked)}
         className={cn(
           "relative h-6 w-11 rounded-full transition-colors",
-          checked ? "bg-indigo-600" : "bg-slate-200 dark:bg-slate-700",
+          checked ? "bg-brand-600" : "bg-slate-200 dark:bg-slate-700",
         )}
       >
         <span
@@ -156,7 +156,7 @@ export function UploadGuideForm() {
     <div>
       <Link
         href="/dashboard/creator"
-        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400"
+        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-brand-600 dark:text-slate-400"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Dashboard
@@ -267,7 +267,7 @@ export function UploadGuideForm() {
                   handleListChange(index, e.target.value, setLearningOutcomes)
                 }
                 placeholder={`Outcome ${index + 1}`}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm shadow-sm focus:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm shadow-sm focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             ))}
           </div>
@@ -286,14 +286,14 @@ export function UploadGuideForm() {
                   handleListChange(index, e.target.value, setIncludedItems)
                 }
                 placeholder={`Included item ${index + 1}`}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm shadow-sm focus:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm shadow-sm focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             ))}
           </div>
         </div>
 
         {message && (
-          <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700 ring-1 ring-emerald-100 dark:bg-emerald-950 dark:text-emerald-400">
+          <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-700 ring-1 ring-brand-100 dark:bg-brand-950 dark:text-brand-400">
             {message}
           </p>
         )}

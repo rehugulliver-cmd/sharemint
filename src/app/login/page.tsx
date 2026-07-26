@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { LoginForm } from "@/components/auth/LoginForm";
 
+import { SITE_NAME } from "@/lib/branding";
+
 export const metadata: Metadata = {
-  title: "Login — GuideMarket",
-  description: "Sign in to your GuideMarket account.",
+  title: "Login",
+  description: `Sign in to your ${SITE_NAME} account.`,
 };
 
 export default function LoginPage() {

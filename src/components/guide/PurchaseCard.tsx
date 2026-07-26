@@ -51,7 +51,7 @@ export function PurchaseCard({
         className,
       )}
     >
-      <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+      <span className="inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
         {category}
       </span>
 
@@ -72,7 +72,7 @@ export function PurchaseCard({
           <p className="flex items-center gap-1.5 text-sm font-medium text-slate-800">
             {creatorName}
             {creatorVerified && (
-              <BadgeCheck className="h-4 w-4 text-indigo-500" />
+              <BadgeCheck className="h-4 w-4 text-brand-500" />
             )}
           </p>
           <p className="text-xs text-slate-500">Creator</p>
@@ -131,12 +131,12 @@ export function PurchaseCard({
 
       <div className="mt-6 flex flex-wrap gap-2">
         {affiliateAvailable && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700">
             <Users className="h-3.5 w-3.5" />
             Affiliate Available
           </span>
         )}
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700">
           <Download className="h-3.5 w-3.5" />
           Instant Download
         </span>

@@ -1,10 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description: "The page you are looking for could not be found on ShareMint.",
+};
 
 export default function NotFound() {
   return (
     <main className="flex min-h-[60vh] flex-col items-center justify-center px-4 py-24 text-center">
-      <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
+      <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">
         404
       </p>
       <h1 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
@@ -26,7 +31,7 @@ export default function NotFound() {
         Looking for a guide? Try{" "}
         <Link
           href="/guides/complete-ai-business-toolkit"
-          className="font-medium text-indigo-600 hover:text-indigo-500"
+          className="font-medium text-brand-600 hover:text-brand-500"
         >
           The Complete AI Business Toolkit
         </Link>

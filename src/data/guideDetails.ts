@@ -17,12 +17,12 @@ You'll learn how to identify high-value use cases for AI in your industry, build
 Inside, you'll discover proven frameworks for prompt engineering, content creation pipelines, client acquisition automation, and scalable product launches. No coding experience required — every workflow includes step-by-step instructions with screenshots and templates you can copy immediately.
 
 This isn't theory. It's a practical, battle-tested system built from 3 years of running AI-powered businesses and coaching 500+ entrepreneurs through the process.`,
-    coverGradient: "from-violet-600 via-indigo-600 to-blue-600",
+    coverGradient: "from-brand-700 via-brand-600 to-teal-600",
     thumbnailGradients: [
-      "from-violet-600 via-indigo-600 to-blue-600",
-      "from-fuchsia-500 via-purple-500 to-indigo-500",
-      "from-cyan-500 via-blue-500 to-indigo-500",
-      "from-indigo-500 via-violet-500 to-purple-500",
+      "from-brand-700 via-brand-600 to-teal-600",
+      "from-brand-500 via-brand-600 to-brand-700",
+      "from-cyan-500 via-teal-500 to-brand-600",
+      "from-brand-600 via-brand-700 to-brand-800",
     ],
     isBestseller: true,
     affiliateAvailable: true,
@@ -81,7 +81,7 @@ This isn't theory. It's a practical, battle-tested system built from 3 years of 
     creator: {
       name: "Sarah Thompson",
       initials: "ST",
-      avatarColor: "bg-indigo-500",
+      avatarColor: "bg-brand-500",
       verified: true,
       bio: "Sarah Thompson is an AI business strategist and digital product creator with over 8 years of experience helping entrepreneurs leverage technology for growth. She has sold 12,000+ guides and coached 500+ students through her AI business programs.",
       productCount: 14,

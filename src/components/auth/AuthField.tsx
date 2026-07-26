@@ -19,7 +19,7 @@ export function AuthField({ label, error, className, id, ...props }: AuthFieldPr
       <input
         id={fieldId}
         className={cn(
-          "h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 shadow-sm transition-all placeholder:text-slate-400 focus:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20",
+          "h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 shadow-sm transition-all placeholder:text-slate-400 focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20",
           error && "border-rose-300 focus:border-rose-300 focus:ring-rose-500/20",
           className,
         )}
@@ -55,7 +55,7 @@ export function AuthSelect({
       <select
         id={fieldId}
         className={cn(
-          "h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 shadow-sm transition-all focus:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20",
+          "h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 shadow-sm transition-all focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20",
           className,
         )}
         {...props}

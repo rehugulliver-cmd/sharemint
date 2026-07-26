@@ -29,7 +29,7 @@ export function GuideCard({ guide, className }: GuideCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="line-clamp-2 text-lg font-semibold text-slate-900 transition-colors group-hover:text-indigo-600">
+        <h3 className="line-clamp-2 text-lg font-semibold text-slate-900 transition-colors group-hover:text-brand-600">
           {guide.title}
         </h3>
         <p className="mt-1 text-sm text-slate-500">by {guide.author}</p>

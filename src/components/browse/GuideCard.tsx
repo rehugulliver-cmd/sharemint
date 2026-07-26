@@ -38,7 +38,7 @@ export function GuideCard({ guide, className }: GuideCardProps) {
             </span>
           )}
           {guide.affiliateAvailable && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600/90 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1 rounded-full bg-brand-600/90 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
               <Users className="h-3 w-3" />
               Affiliate
             </span>
@@ -65,7 +65,7 @@ export function GuideCard({ guide, className }: GuideCardProps) {
           {guide.category}
         </span>
 
-        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-slate-900 transition-colors group-hover:text-indigo-600">
+        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-slate-900 transition-colors group-hover:text-brand-600">
           {guide.title}
         </h3>
 
@@ -86,7 +86,7 @@ export function GuideCard({ guide, className }: GuideCardProps) {
             <p className="flex items-center gap-1 truncate text-sm font-medium text-slate-800">
               {guide.author}
               {guide.creatorVerified && (
-                <BadgeCheck className="h-4 w-4 shrink-0 text-indigo-500" />
+                <BadgeCheck className="h-4 w-4 shrink-0 text-brand-500" />
               )}
             </p>
             <p className="text-xs text-slate-400">{guide.difficulty}</p>
@@ -118,7 +118,7 @@ export function GuideCard({ guide, className }: GuideCardProps) {
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <span className="text-2xl font-bold text-slate-900">
             {guide.price === 0 ? (
-              <span className="text-emerald-600">Free</span>
+              <span className="text-brand-600">Free</span>
             ) : (
               <>${guide.price}</>
             )}

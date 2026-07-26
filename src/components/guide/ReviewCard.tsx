@@ -29,7 +29,7 @@ export function ReviewCard({ review }: ReviewCardProps) {
             ))}
           </div>
           {review.verifiedPurchase && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+            <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-700">
               <BadgeCheck className="h-3 w-3" />
               Verified
             </span>

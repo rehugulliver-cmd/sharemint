@@ -33,7 +33,7 @@ export function QuickActions() {
               comingSoon
               className="h-auto flex-col gap-2 py-4 dark:bg-slate-800 dark:ring-slate-700"
             >
-              <Icon className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+              <Icon className="h-5 w-5 text-brand-600 dark:text-brand-400" />
               <span className="text-center text-sm">{action.label}</span>
             </Button>
           );

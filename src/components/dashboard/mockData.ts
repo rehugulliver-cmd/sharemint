@@ -12,7 +12,7 @@ import type {
 export const creatorProfile: CreatorProfile = {
   name: "Sarah",
   initials: "SC",
-  avatarColor: "bg-indigo-500",
+  avatarColor: "bg-brand-500",
 };
 
 export const dashboardStats: StatCardData[] = [
@@ -56,7 +56,7 @@ export const creatorGuides: CreatorGuide[] = [
     revenue: 18816,
     rating: 4.9,
     status: "Published",
-    coverGradient: "from-indigo-500 via-purple-500 to-pink-500",
+    coverGradient: "from-brand-500 via-brand-600 to-teal-400",
   },
   {
     id: "2",
@@ -67,7 +67,7 @@ export const creatorGuides: CreatorGuide[] = [
     revenue: 6084,
     rating: 4.9,
     status: "Published",
-    coverGradient: "from-violet-500 via-fuchsia-500 to-rose-500",
+    coverGradient: "from-brand-600 via-brand-500 to-lime-400",
   },
   {
     id: "3",
@@ -89,7 +89,7 @@ export const creatorGuides: CreatorGuide[] = [
     revenue: 3168,
     rating: 4.8,
     status: "Published",
-    coverGradient: "from-sky-500 via-blue-500 to-indigo-500",
+    coverGradient: "from-sky-500 via-blue-500 to-brand-500",
   },
   {
     id: "5",
@@ -100,7 +100,7 @@ export const creatorGuides: CreatorGuide[] = [
     revenue: 768,
     rating: 4.8,
     status: "Archived",
-    coverGradient: "from-blue-500 via-indigo-500 to-violet-500",
+    coverGradient: "from-blue-500 via-brand-500 to-brand-600",
   },
 ];
 
@@ -230,7 +230,7 @@ export const draftGuides: DraftGuide[] = [
     category: "Marketing",
     lastEdited: "Jul 15, 2026",
     progress: 45,
-    coverGradient: "from-pink-500 via-rose-500 to-red-400",
+    coverGradient: "from-brand-400 via-teal-400 to-brand-600",
   },
 ];
 

@@ -24,11 +24,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const guide = getGuideBySlug(slug);
 
   if (!guide) {
-    return { title: "Guide Not Found — GuideMarket" };
+    return { title: "Guide Not Found" };
   }
 
   return {
-    title: `${guide.title} — GuideMarket`,
+    title: guide.title,
     description: guide.summary,
   };
 }

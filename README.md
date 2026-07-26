@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShareMint
+
+ShareMint is a premium digital guide marketplace built with Next.js. Creators can upload and sell guides, affiliates can promote products, and buyers can discover expert knowledge.
 
 ## Getting Started
 
@@ -6,31 +8,48 @@ First, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [Next.js 15](https://nextjs.org) (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS v4
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/           # Routes and pages
+├── components/    # UI components
+├── data/          # Static seed data
+├── lib/           # Utilities and branding
+└── types/         # Shared TypeScript types
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Branding
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Site name, metadata, and SEO constants live in `src/lib/branding.ts`. Logo components are in `src/components/ui/Logo.tsx`.
+
+### Color system
+
+ShareMint brand colors are defined as CSS variables in `src/app/globals.css` and exposed to Tailwind as `brand-*` utilities:
+
+| Token | CSS variable | Hex | Usage |
+|-------|--------------|-----|-------|
+| Primary | `--brand-600` | `#059669` | Buttons, links, active states |
+| Primary hover | `--brand-500` | `#10b981` | Hover states |
+| Primary dark | `--brand-700` | `#047857` | Gradients, emphasis |
+| Primary light | `--brand-100` | `#d1fae5` | Backgrounds, badges |
+| Accent | `--brand-400` | `#34d399` | Icons, decorative elements |
+| Success | `--brand-600` | `#059669` | Success messages, status |
+| Focus ring | `--brand-500` | `#10b981` | Input and button focus |
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The easiest way to deploy ShareMint is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

@@ -19,8 +19,8 @@ const typeConfig: Record<
 > = {
   milestone: { icon: Award, color: "bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400" },
   info: { icon: UserPlus, color: "bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400" },
-  payment: { icon: DollarSign, color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400" },
-  success: { icon: CheckCircle, color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400" },
+  payment: { icon: DollarSign, color: "bg-brand-100 text-brand-600 dark:bg-brand-950 dark:text-brand-400" },
+  success: { icon: CheckCircle, color: "bg-brand-100 text-brand-600 dark:bg-brand-950 dark:text-brand-400" },
 };
 
 export function NotificationsPanel({ notifications }: NotificationsPanelProps) {

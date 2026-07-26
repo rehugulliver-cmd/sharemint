@@ -49,7 +49,7 @@ export function GuideHero({
             className={cn(
               "h-16 w-16 shrink-0 overflow-hidden rounded-xl ring-2 transition-all duration-200 hover:scale-105 sm:h-20 sm:w-20",
               activeIndex === index
-                ? "ring-indigo-600 shadow-md"
+                ? "ring-brand-600 shadow-md"
                 : "ring-slate-200 opacity-70 hover:opacity-100",
             )}
           >

@@ -7,7 +7,7 @@ export type MockUser = {
   accountType: AccountType;
 };
 
-const STORAGE_KEY = "guidemarket_mock_user";
+const STORAGE_KEY = "sharemint_mock_user";
 
 export function saveMockUser(user: MockUser): void {
   if (typeof window === "undefined") return;

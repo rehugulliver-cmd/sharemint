@@ -9,7 +9,7 @@ export const featuredGuides: Guide[] = [
     category: "Business",
     rating: 4.9,
     reviewCount: 128,
-    coverGradient: "from-indigo-500 via-purple-500 to-pink-500",
+    coverGradient: "from-brand-500 via-brand-600 to-teal-400",
   },
   {
     id: "2",
@@ -29,7 +29,7 @@ export const featuredGuides: Guide[] = [
     category: "Technology",
     rating: 4.9,
     reviewCount: 412,
-    coverGradient: "from-violet-500 via-fuchsia-500 to-rose-500",
+    coverGradient: "from-brand-600 via-brand-500 to-lime-400",
   },
   {
     id: "4",
@@ -49,7 +49,7 @@ export const featuredGuides: Guide[] = [
     category: "Productivity",
     rating: 4.8,
     reviewCount: 97,
-    coverGradient: "from-blue-500 via-indigo-500 to-violet-500",
+    coverGradient: "from-blue-500 via-brand-500 to-brand-600",
   },
   {
     id: "6",
