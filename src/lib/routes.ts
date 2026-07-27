@@ -11,10 +11,15 @@ export const VALID_ROUTES = [
 
 export const GUIDE_SLUGS = ["complete-ai-business-toolkit"] as const;
 
+function normalizePath(href: string): string {
+  const withoutHash = href.split("#")[0];
+  return withoutHash.split("?")[0];
+}
+
 export function isValidInternalRoute(href: string): boolean {
   if (!href || href.startsWith("#")) return true;
 
-  const [path] = href.split("#");
+  const path = normalizePath(href);
 
   if (path === "/" || path === "") return true;
   if ((VALID_ROUTES as readonly string[]).includes(path)) return true;
@@ -22,6 +27,10 @@ export function isValidInternalRoute(href: string): boolean {
   if (path.startsWith("/guides/")) {
     const slug = path.replace("/guides/", "");
     return (GUIDE_SLUGS as readonly string[]).includes(slug);
+  }
+
+  if (path.startsWith("/dashboard/creator/upload")) {
+    return path === "/dashboard/creator/upload";
   }
 
   if (path.startsWith("/dashboard/")) {

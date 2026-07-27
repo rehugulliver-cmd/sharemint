@@ -1,16 +1,27 @@
 import type { Metadata } from "next";
-import { UploadGuideForm } from "@/components/dashboard/UploadGuideForm";
+import { Suspense } from "react";
+import { UploadWizard } from "@/components/dashboard/upload/UploadWizard";
 
 export const metadata: Metadata = {
-  title: "Upload Guide",
-  description: "Upload a new digital guide to your creator store.",
+  title: "Create Product",
+  description: "Upload and manage a new digital product on ShareMint.",
 };
+
+function UploadFallback() {
+  return (
+    <div className="flex min-h-[40vh] items-center justify-center">
+      <p className="text-sm text-slate-500">Loading upload wizard…</p>
+    </div>
+  );
+}
 
 export default function UploadGuidePage() {
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <main className="min-h-screen bg-background-secondary">
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
-        <UploadGuideForm />
+        <Suspense fallback={<UploadFallback />}>
+          <UploadWizard />
+        </Suspense>
       </div>
     </main>
   );

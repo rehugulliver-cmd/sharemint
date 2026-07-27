@@ -5,6 +5,7 @@ export type BadgeVariant =
   | "pending"
   | "published"
   | "rejected"
+  | "approved"
   | "archived"
   | "sales"
   | "earnings"
@@ -21,6 +22,7 @@ type BadgeProps = {
 const variantStyles: Record<BadgeVariant, string> = {
   draft: "bg-amber-50 text-amber-800 ring-amber-200/60",
   pending: "bg-sky-50 text-sky-800 ring-sky-200/60",
+  approved: "bg-teal-50 text-teal-800 ring-teal-200/60",
   published: "bg-brand-50 text-brand-800 ring-brand-200/60",
   rejected: "bg-danger-light text-danger ring-red-200/60",
   archived: "bg-slate-100 text-slate-600 ring-slate-200/60",
@@ -47,6 +49,24 @@ export function Badge({
       {children}
     </span>
   );
+}
+
+/** Map creator product statuses to badge variants */
+export function productStatusBadgeVariant(
+  status: import("@/types/product").ProductStatus,
+): BadgeVariant {
+  switch (status) {
+    case "Draft":
+      return "draft";
+    case "Pending Review":
+      return "pending";
+    case "Approved":
+      return "approved";
+    case "Rejected":
+      return "rejected";
+    case "Published":
+      return "published";
+  }
 }
 
 /** Map dashboard guide statuses to badge variants */
