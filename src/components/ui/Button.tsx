@@ -16,9 +16,9 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-600 text-white shadow-[var(--shadow-button)] hover:bg-brand-700 hover:shadow-md",
+    "sm-btn-primary text-white hover:text-white active:scale-[0.98]",
   secondary:
-    "bg-white text-brand-600 ring-1 ring-brand-600 shadow-sm hover:bg-brand-50",
+    "bg-white text-brand-700 ring-1 ring-brand-200 shadow-sm hover:bg-brand-50 hover:ring-brand-300 active:scale-[0.98]",
   outline:
     "bg-transparent text-foreground ring-1 ring-border hover:bg-background-secondary",
   ghost:

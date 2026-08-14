@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -27,15 +26,6 @@ export default function NotFound() {
           Browse Guides
         </Button>
       </div>
-      <p className="mt-6 text-sm text-slate-500">
-        Looking for a guide? Try{" "}
-        <Link
-          href="/guides/complete-ai-business-toolkit"
-          className="font-medium text-brand-600 hover:text-brand-500"
-        >
-          The Complete AI Business Toolkit
-        </Link>
-      </p>
     </main>
   );
 }

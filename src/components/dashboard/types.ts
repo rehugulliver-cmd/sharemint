@@ -8,18 +8,6 @@ export type StatCardData = {
   direction: TrendDirection;
 };
 
-export type CreatorGuide = {
-  id: string;
-  title: string;
-  category: string;
-  price: number;
-  sales: number;
-  revenue: number;
-  rating: number;
-  status: "Published" | "Draft" | "Archived";
-  coverGradient: string;
-};
-
 export type RecentSale = {
   id: string;
   buyer: string;
@@ -45,15 +33,6 @@ export type Notification = {
   message: string;
   time: string;
   type: "success" | "info" | "payment" | "milestone";
-};
-
-export type DraftGuide = {
-  id: string;
-  title: string;
-  category: string;
-  lastEdited: string;
-  progress: number;
-  coverGradient: string;
 };
 
 export type PayoutInfo = {

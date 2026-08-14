@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { BadgeCheck, Heart, Star, TrendingUp, Users } from "lucide-react";
+import Link from "next/link";
+import { BadgeCheck, TrendingUp, Users } from "lucide-react";
 import type { BrowseGuide } from "@/types/browse";
 import { Button } from "@/components/ui/Button";
+import { StarRating } from "@/components/ui/StarRating";
+import { formatGuidePrice } from "@/lib/guides/format";
 import { cn } from "@/lib/utils";
 
 type GuideCardProps = {
@@ -12,7 +14,54 @@ type GuideCardProps = {
 };
 
 export function GuideCard({ guide, className }: GuideCardProps) {
-  const [saved, setSaved] = useState(false);
+  const detailHref = guide.slug ? `/guides/${guide.slug}` : null;
+
+  const cover = (
+    <div className="relative">
+      {guide.coverImageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={guide.coverImageUrl}
+          alt={`Cover image for ${guide.title}`}
+          className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+      ) : (
+        <div
+          className={cn(
+            "aspect-[16/10] bg-gradient-to-br transition-transform duration-500 group-hover:scale-[1.02]",
+            guide.coverGradient,
+          )}
+        />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+      <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+        {guide.isBestseller && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-xs font-bold text-amber-950 shadow-sm">
+            <TrendingUp className="h-3 w-3" />
+            Bestseller
+          </span>
+        )}
+        {guide.affiliateAvailable && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-brand-600/90 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+            <Users className="h-3 w-3" />
+            Affiliate
+          </span>
+        )}
+      </div>
+    </div>
+  );
+
+  const titleBlock = (
+    <>
+      <span className="mb-2 inline-flex w-fit rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+        {guide.category}
+      </span>
+      <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-slate-900 transition-colors group-hover:text-brand-600">
+        {guide.title}
+      </h3>
+    </>
+  );
 
   return (
     <article
@@ -21,53 +70,22 @@ export function GuideCard({ guide, className }: GuideCardProps) {
         className,
       )}
     >
-      <div className="relative">
-        <div
-          className={cn(
-            "aspect-[16/10] bg-gradient-to-br transition-transform duration-500 group-hover:scale-[1.02]",
-            guide.coverGradient,
-          )}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          {guide.isBestseller && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-xs font-bold text-amber-950 shadow-sm">
-              <TrendingUp className="h-3 w-3" />
-              Bestseller
-            </span>
-          )}
-          {guide.affiliateAvailable && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-brand-600/90 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-              <Users className="h-3 w-3" />
-              Affiliate
-            </span>
-          )}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setSaved((s) => !s)}
-          aria-label={saved ? "Remove from saved" : "Save guide"}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-sm backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:text-rose-500"
-        >
-          <Heart
-            className={cn(
-              "h-4 w-4 transition-colors",
-              saved && "fill-rose-500 text-rose-500",
-            )}
-          />
-        </button>
-      </div>
+      {detailHref ? (
+        <Link href={detailHref} className="block">
+          {cover}
+        </Link>
+      ) : (
+        cover
+      )}
 
       <div className="flex flex-1 flex-col p-5">
-        <span className="mb-2 inline-flex w-fit rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
-          {guide.category}
-        </span>
-
-        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-slate-900 transition-colors group-hover:text-brand-600">
-          {guide.title}
-        </h3>
+        {detailHref ? (
+          <Link href={detailHref} className="block">
+            {titleBlock}
+          </Link>
+        ) : (
+          titleBlock
+        )}
 
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500">
           {guide.description}
@@ -89,43 +107,33 @@ export function GuideCard({ guide, className }: GuideCardProps) {
                 <BadgeCheck className="h-4 w-4 shrink-0 text-brand-500" />
               )}
             </p>
-            <p className="text-xs text-slate-400">{guide.difficulty}</p>
           </div>
         </div>
 
-        <div className="mt-3 flex items-center gap-1.5">
-          <div className="flex items-center gap-0.5">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star
-                key={i}
-                className={cn(
-                  "h-3.5 w-3.5",
-                  i < Math.floor(guide.rating)
-                    ? "fill-amber-400 text-amber-400"
-                    : "fill-slate-200 text-slate-200",
-                )}
-              />
-            ))}
-          </div>
-          <span className="text-sm font-semibold text-slate-700">
-            {guide.rating}
-          </span>
-          <span className="text-sm text-slate-400">
-            ({guide.reviewCount.toLocaleString()})
-          </span>
-        </div>
+        {guide.reviewCount > 0 && (
+          <StarRating
+            rating={guide.rating}
+            showValue
+            reviewCount={guide.reviewCount}
+            size="sm"
+            className="mt-3"
+          />
+        )}
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-          <span className="text-2xl font-bold text-slate-900">
-            {guide.price === 0 ? (
-              <span className="text-brand-600">Free</span>
-            ) : (
-              <>${guide.price}</>
+          <span
+            className={cn(
+              "text-2xl font-bold text-slate-900",
+              guide.price === 0 && "text-brand-600",
             )}
+          >
+            {formatGuidePrice(guide.price, guide.currency)}
           </span>
-          <Button size="sm" comingSoon>
-            Buy Now
-          </Button>
+          {detailHref ? (
+            <Button size="sm" href={detailHref} variant="secondary">
+              View Guide
+            </Button>
+          ) : null}
         </div>
       </div>
     </article>

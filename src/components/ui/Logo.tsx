@@ -19,7 +19,7 @@ export function Logo({
       ? "bg-white/20 backdrop-blur-sm shadow-none"
       : variant === "footer"
         ? "bg-brand-500 shadow-none"
-        : "bg-brand-600 shadow-md shadow-brand-600/30";
+        : "bg-gradient-to-br from-brand-500 to-brand-700 shadow-md shadow-brand-600/25";
 
   const textClass =
     variant === "light" || variant === "footer"

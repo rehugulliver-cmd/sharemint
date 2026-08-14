@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-slate-50 py-24">
+    <section id="how-it-works" className="bg-white py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="How It Works"
@@ -17,7 +17,7 @@ export function HowItWorks() {
           {howItWorksSteps.map((step) => (
             <div
               key={step.id}
-              className="group relative flex flex-col items-center rounded-2xl bg-white p-8 text-center shadow-md shadow-slate-200/60 ring-1 ring-slate-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-100/50"
+              className="sm-card group relative flex flex-col items-center p-8 text-center transition-all duration-300 hover:-translate-y-1"
             >
               <div className="absolute -top-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white shadow-md shadow-brand-600/30">
                 {step.step}

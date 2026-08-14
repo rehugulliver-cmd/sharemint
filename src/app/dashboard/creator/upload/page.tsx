@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { UploadGuideForm } from "@/components/dashboard/UploadGuideForm";
+import { requireCreator } from "@/lib/profile";
 
 export const metadata: Metadata = {
-  title: "Upload Guide",
-  description: "Upload a new digital guide to your creator store.",
+  title: "Create Guide",
+  description: "Create a new draft guide for your creator store.",
 };
 
-export default function UploadGuidePage() {
+export default async function UploadGuidePage() {
+  await requireCreator();
+
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-slate-950">
-      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
+    <main>
+      <div className="mx-auto max-w-3xl">
         <UploadGuideForm />
       </div>
     </main>

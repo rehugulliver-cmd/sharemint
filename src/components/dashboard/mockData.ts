@@ -1,8 +1,6 @@
 import type {
   AffiliateMetric,
-  CreatorGuide,
   CreatorProfile,
-  DraftGuide,
   Notification,
   PayoutInfo,
   RecentSale,
@@ -43,64 +41,6 @@ export const dashboardStats: StatCardData[] = [
     value: "263",
     trend: "4%",
     direction: "down",
-  },
-];
-
-export const creatorGuides: CreatorGuide[] = [
-  {
-    id: "1",
-    title: "The Complete SaaS Launch Playbook",
-    category: "Business",
-    price: 49,
-    sales: 384,
-    revenue: 18816,
-    rating: 4.9,
-    status: "Published",
-    coverGradient: "from-brand-500 via-brand-600 to-teal-400",
-  },
-  {
-    id: "2",
-    title: "AI Prompt Engineering Masterclass",
-    category: "AI",
-    price: 39,
-    sales: 156,
-    revenue: 6084,
-    rating: 4.9,
-    status: "Published",
-    coverGradient: "from-brand-600 via-brand-500 to-lime-400",
-  },
-  {
-    id: "3",
-    title: "Instagram Growth Blueprint 2026",
-    category: "Marketing",
-    price: 34,
-    sales: 98,
-    revenue: 3332,
-    rating: 4.7,
-    status: "Published",
-    coverGradient: "from-orange-500 via-amber-500 to-yellow-500",
-  },
-  {
-    id: "4",
-    title: "Freelance Pricing & Client Mastery",
-    category: "Business",
-    price: 44,
-    sales: 72,
-    revenue: 3168,
-    rating: 4.8,
-    status: "Published",
-    coverGradient: "from-sky-500 via-blue-500 to-brand-500",
-  },
-  {
-    id: "5",
-    title: "Remote Work Productivity System",
-    category: "Productivity",
-    price: 24,
-    sales: 32,
-    revenue: 768,
-    rating: 4.8,
-    status: "Archived",
-    coverGradient: "from-blue-500 via-brand-500 to-brand-600",
   },
 ];
 
@@ -212,25 +152,6 @@ export const dashboardNotifications: Notification[] = [
     message: "Guide approved: Instagram Growth Blueprint 2026",
     time: "2 days ago",
     type: "success",
-  },
-];
-
-export const draftGuides: DraftGuide[] = [
-  {
-    id: "d1",
-    title: "Advanced ChatGPT Workflows for Teams",
-    category: "AI",
-    lastEdited: "Jul 20, 2026",
-    progress: 72,
-    coverGradient: "from-cyan-500 via-sky-500 to-blue-500",
-  },
-  {
-    id: "d2",
-    title: "Email Marketing Automation Guide",
-    category: "Marketing",
-    lastEdited: "Jul 15, 2026",
-    progress: 45,
-    coverGradient: "from-brand-400 via-teal-400 to-brand-600",
   },
 ];
 

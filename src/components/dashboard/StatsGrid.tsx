@@ -12,20 +12,16 @@ export function StatsGrid({ stats }: StatsGridProps) {
       {stats.map((stat) => (
         <div
           key={stat.id}
-          className="rounded-2xl bg-white p-5 shadow-md shadow-slate-200/60 ring-1 ring-slate-100 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg dark:bg-slate-900 dark:ring-slate-800 dark:hover:shadow-none"
+          className="sm-card p-5 hover:-translate-y-0.5"
         >
-          <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-            {stat.label}
-          </p>
-          <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
-            {stat.value}
-          </p>
+          <p className="text-sm font-medium text-slate-500">{stat.label}</p>
+          <p className="mt-2 text-2xl font-bold text-slate-900">{stat.value}</p>
           <div
             className={cn(
-              "mt-3 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold",
+              "mt-3 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold",
               stat.direction === "up"
-                ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-400"
-                : "bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-400",
+                ? "bg-brand-50 text-brand-700"
+                : "bg-amber-50 text-amber-700",
             )}
           >
             {stat.direction === "up" ? (

@@ -3,19 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AuthField, AuthSelect } from "@/components/auth/AuthField";
+import { AuthField } from "@/components/auth/AuthField";
 import { Button } from "@/components/ui/Button";
-import {
-  getDashboardPath,
-  saveMockUser,
-  type AccountType,
-} from "@/lib/mockAuth";
-
-const accountTypes = [
-  { value: "customer", label: "Customer" },
-  { value: "creator", label: "Creator" },
-  { value: "affiliate", label: "Affiliate" },
-];
+import { DASHBOARD_PATH } from "@/lib/routes";
+import { createClient } from "@/lib/supabase/client";
+import type { ProfileInsert } from "@/types/profile";
 
 export function SignupForm() {
   const router = useRouter();
@@ -25,19 +17,16 @@ export function SignupForm() {
     email: "",
     password: "",
     confirmPassword: "",
-    accountType: "customer" as AccountType,
     acceptTerms: false,
   });
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  function updateField(
-    field: keyof typeof form,
-    value: string | boolean,
-  ) {
+  function updateField(field: keyof typeof form, value: string | boolean) {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
@@ -51,15 +40,65 @@ export function SignupForm() {
       return;
     }
 
-    const user = {
-      firstName: form.firstName.trim() || "User",
-      lastName: form.lastName.trim(),
-      email: form.email.trim() || "demo@sharemint.com",
-      accountType: form.accountType,
-    };
+    const firstName = form.firstName.trim();
+    const lastName = form.lastName.trim();
+    const email = form.email.trim();
+    const username = [firstName, lastName].filter(Boolean).join(" ") || "User";
 
-    saveMockUser(user);
-    router.push(getDashboardPath(form.accountType));
+    setIsLoading(true);
+
+    try {
+      const supabase = createClient();
+
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email,
+        password: form.password,
+        options: {
+          data: {
+            first_name: firstName,
+            last_name: lastName,
+          },
+        },
+      });
+
+      if (signUpError) {
+        setError(signUpError.message);
+        return;
+      }
+
+      if (!data.user) {
+        setError("Account could not be created. Please try again.");
+        return;
+      }
+
+      // New accounts can browse and buy immediately. Creator and affiliate
+      // features are activated later — no role choice at signup.
+      const profile: ProfileInsert = {
+        id: data.user.id,
+        username,
+        email,
+        first_name: firstName || null,
+        last_name: lastName || null,
+        creator_enabled: false,
+        affiliate_enabled: false,
+      };
+
+      const { error: profileError } = await supabase
+        .from("profiles")
+        .insert(profile);
+
+      if (profileError) {
+        setError(profileError.message);
+        return;
+      }
+
+      router.push(DASHBOARD_PATH);
+      router.refresh();
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -83,6 +122,7 @@ export function SignupForm() {
             value={form.firstName}
             onChange={(e) => updateField("firstName", e.target.value)}
             required
+            disabled={isLoading}
           />
           <AuthField
             label="Last Name"
@@ -92,6 +132,7 @@ export function SignupForm() {
             value={form.lastName}
             onChange={(e) => updateField("lastName", e.target.value)}
             required
+            disabled={isLoading}
           />
         </div>
 
@@ -104,6 +145,7 @@ export function SignupForm() {
           value={form.email}
           onChange={(e) => updateField("email", e.target.value)}
           required
+          disabled={isLoading}
         />
 
         <AuthField
@@ -115,6 +157,7 @@ export function SignupForm() {
           value={form.password}
           onChange={(e) => updateField("password", e.target.value)}
           required
+          disabled={isLoading}
         />
 
         <AuthField
@@ -129,16 +172,7 @@ export function SignupForm() {
             error && form.password !== form.confirmPassword ? error : undefined
           }
           required
-        />
-
-        <AuthSelect
-          label="Account Type"
-          name="accountType"
-          options={accountTypes}
-          value={form.accountType}
-          onChange={(e) =>
-            updateField("accountType", e.target.value as AccountType)
-          }
+          disabled={isLoading}
         />
 
         <label className="flex cursor-pointer items-start gap-3">
@@ -147,6 +181,7 @@ export function SignupForm() {
             checked={form.acceptTerms}
             onChange={(e) => updateField("acceptTerms", e.target.checked)}
             className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+            disabled={isLoading}
           />
           <span className="text-sm leading-relaxed text-slate-600">
             I accept the Terms of Service and Privacy Policy
@@ -157,8 +192,8 @@ export function SignupForm() {
           <p className="text-sm text-rose-600">{error}</p>
         )}
 
-        <Button type="submit" size="lg" className="w-full">
-          Create Account
+        <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
+          {isLoading ? "Creating Account..." : "Create Account"}
         </Button>
       </form>
 

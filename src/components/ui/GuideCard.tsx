@@ -60,8 +60,8 @@ export function GuideCard({ guide, className }: GuideCardProps) {
           <span className="text-2xl font-bold text-slate-900">
             ${guide.price}
           </span>
-          <Button size="sm" comingSoon>
-            Buy
+          <Button size="sm" href="/browse" variant="secondary">
+            Browse
           </Button>
         </div>
       </div>

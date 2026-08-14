@@ -2,28 +2,39 @@ import { SearchX } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 type EmptyStateProps = {
-  onClearFilters: () => void;
+  title?: string;
+  message: string;
+  /** Href to reset search/category (e.g. "/browse"). Omit to hide the action. */
+  clearHref?: string;
 };
 
-export function EmptyState({ onClearFilters }: EmptyStateProps) {
+export function EmptyState({
+  title = "No guides found",
+  message,
+  clearHref,
+}: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl bg-white px-6 py-20 text-center shadow-md shadow-slate-200/60 ring-1 ring-slate-100">
+    <div
+      className="sm-card flex flex-col items-center justify-center px-6 py-20 text-center"
+      role="status"
+    >
       <div className="relative mb-8">
-        <div className="absolute -inset-4 rounded-full bg-brand-100/60 blur-xl" />
-        <div className="relative flex h-28 w-28 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-100 to-brand-200">
-          <SearchX className="h-12 w-12 text-brand-400" strokeWidth={1.5} />
+        <div className="absolute -inset-6 rounded-full bg-brand-200/40 blur-2xl" />
+        <div className="relative flex h-28 w-28 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-100 to-brand-200 ring-1 ring-brand-200/60">
+          <SearchX className="h-12 w-12 text-brand-600" strokeWidth={1.5} />
         </div>
       </div>
 
-      <h3 className="text-2xl font-bold text-slate-900">No guides found.</h3>
+      <h3 className="text-2xl font-bold text-slate-900">{title}</h3>
       <p className="mt-3 max-w-md text-base leading-relaxed text-slate-500">
-        We couldn&apos;t find any guides matching your search or filters. Try
-        adjusting your criteria or browse all available guides.
+        {message}
       </p>
 
-      <Button onClick={onClearFilters} className="mt-8" size="lg">
-        Clear Filters
-      </Button>
+      {clearHref && (
+        <Button href={clearHref} className="mt-8" size="lg">
+          Clear Filters
+        </Button>
+      )}
     </div>
   );
 }

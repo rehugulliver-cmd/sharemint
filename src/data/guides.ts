@@ -49,7 +49,7 @@ export const featuredGuides: Guide[] = [
     category: "Productivity",
     rating: 4.8,
     reviewCount: 97,
-    coverGradient: "from-blue-500 via-brand-500 to-brand-600",
+    coverGradient: "from-emerald-500 via-brand-500 to-teal-500",
   },
   {
     id: "6",

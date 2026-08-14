@@ -14,6 +14,8 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -63,9 +65,9 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: "/sharemint-icon.svg",
-    shortcut: "/sharemint-icon.svg",
-    apple: "/sharemint-icon.svg",
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
 };
 

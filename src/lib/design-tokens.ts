@@ -1,16 +1,18 @@
 /** ShareMint design system tokens — mirrors CSS variables in globals.css */
 
 export const colors = {
-  primary: "#16A34A",
-  primaryHover: "#15803D",
-  primaryDark: "#14532D",
-  primaryLight: "#DCFCE7",
-  accent: "#4ADE80",
+  primary: "#059669",
+  primaryHover: "#047857",
+  primaryDark: "#064E3B",
+  primaryLight: "#D1FAE5",
+  accent: "#34D399",
   background: "#FFFFFF",
   backgroundSecondary: "#F8FAFC",
-  text: "#111827",
-  border: "#E5E7EB",
-  success: "#16A34A",
+  backgroundMuted: "#F1F5F9",
+  text: "#0F172A",
+  textMuted: "#64748B",
+  border: "#E2E8F0",
+  success: "#059669",
   danger: "#DC2626",
   dangerHover: "#B91C1C",
   dangerLight: "#FEF2F2",
@@ -44,6 +46,14 @@ export const radii = {
   badge: "9999px",
 } as const;
 
+export const shadows = {
+  card: "var(--shadow-card)",
+  cardHover: "var(--shadow-card-hover)",
+  button: "var(--shadow-button)",
+  elevated: "var(--shadow-elevated)",
+  nav: "var(--shadow-nav)",
+} as const;
+
 export const iconSize = {
   sm: "h-4 w-4",
   md: "h-5 w-5",
@@ -56,5 +66,4 @@ export const focusRing =
 
 export const inputClasses = `sm-input ${focusRing}`;
 
-export const cardClasses =
-  "sm-card p-4 sm:p-6";
+export const cardClasses = "sm-card p-4 sm:p-6";

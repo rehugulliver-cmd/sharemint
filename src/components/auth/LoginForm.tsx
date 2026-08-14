@@ -2,41 +2,54 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AuthField } from "@/components/auth/AuthField";
 import { SocialAuthButton } from "@/components/auth/SocialAuthButton";
 import { Button } from "@/components/ui/Button";
-import {
-  getDashboardPath,
-  getMockUser,
-  saveMockUser,
-  type AccountType,
-} from "@/lib/mockAuth";
+import { DASHBOARD_PATH, isValidInternalRoute } from "@/lib/routes";
+import { createClient } from "@/lib/supabase/client";
+
+function safeNextPath(raw: string | null): string {
+  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) {
+    return DASHBOARD_PATH;
+  }
+  return isValidInternalRoute(raw) ? raw : DASHBOARD_PATH;
+}
 
 export function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setError("");
+    setIsLoading(true);
 
-    const existing = getMockUser();
-    const accountType: AccountType = existing?.accountType ?? "customer";
+    try {
+      const supabase = createClient();
 
-    saveMockUser({
-      firstName: existing?.firstName ?? "User",
-      lastName: existing?.lastName ?? "",
-      email: email.trim() || existing?.email || "demo@sharemint.com",
-      accountType,
-    });
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
 
-    if (!rememberMe) {
-      // Mock auth always persists for demo flow; rememberMe is visual only.
+      if (signInError) {
+        setError(signInError.message);
+        return;
+      }
+
+      router.push(safeNextPath(searchParams.get("next")));
+      router.refresh();
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setIsLoading(false);
     }
-
-    router.push(getDashboardPath(accountType));
   }
 
   function handleSocialLogin(provider: string) {
@@ -66,6 +79,7 @@ export function LoginForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
+          disabled={isLoading}
         />
 
         <AuthField
@@ -77,6 +91,7 @@ export function LoginForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
+          disabled={isLoading}
         />
 
         <div className="flex items-center justify-between">
@@ -98,8 +113,10 @@ export function LoginForm() {
           </button>
         </div>
 
-        <Button type="submit" size="lg" className="w-full">
-          Login
+        {error && <p className="text-sm text-rose-600">{error}</p>}
+
+        <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
+          {isLoading ? "Signing in..." : "Login"}
         </Button>
       </form>
 

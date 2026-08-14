@@ -32,7 +32,7 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
+    <footer className="border-t border-brand-900/20 bg-brand-950 text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-5">
           <div className="lg:col-span-2">
@@ -46,7 +46,7 @@ export function Footer() {
               {socialLinks.map(({ icon: Icon, label }) => (
                 <ComingSoonLink
                   key={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 text-slate-400 transition-all duration-200 hover:bg-brand-600 hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-900/60 text-slate-400 transition-all duration-200 hover:bg-brand-600 hover:text-white hover:shadow-md hover:shadow-brand-600/25"
                   aria-label={label}
                 >
                   <Icon className="h-4 w-4" />
@@ -82,7 +82,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-brand-900/50 pt-8 sm:flex-row">
           <p className="text-sm text-slate-500">
             &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </p>

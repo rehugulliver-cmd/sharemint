@@ -1,155 +1,199 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Upload } from "lucide-react";
-import { AuthField, AuthSelect } from "@/components/auth/AuthField";
+import { ArrowLeft, Loader2 } from "lucide-react";
+import { AuthField, AuthSelect, AuthTextArea } from "@/components/auth/AuthField";
+import { FileField } from "@/components/dashboard/FileField";
 import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
+import { ALL_CATEGORIES } from "@/types/browse";
+import { SUPPORTED_CURRENCIES, type CreateGuideInput, type GuideFieldErrors } from "@/lib/guides/types";
+import { createClient as createBrowserClient } from "@/lib/supabase/client";
+import { validatePdfFile, validateThumbnailFile } from "@/lib/storage/validation";
+import {
+  deleteGuideFile,
+  deleteGuideThumbnail,
+  uploadGuidePdf,
+  uploadGuideThumbnail,
+} from "@/lib/storage/service";
+import { attachGuideFilesAction } from "@/lib/guides/fileActions";
+import { createDraftGuideForUploadAction } from "@/app/dashboard/creator/upload/actions";
 
-const categories = [
-  { value: "business", label: "Business" },
-  { value: "ai", label: "AI" },
-  { value: "marketing", label: "Marketing" },
-  { value: "finance", label: "Finance" },
-  { value: "productivity", label: "Productivity" },
-  { value: "technology", label: "Technology" },
-];
+type Stage = "idle" | "preparing" | "uploading-pdf" | "uploading-thumbnail" | "saving" | "done";
 
-const difficulties = [
-  { value: "beginner", label: "Beginner" },
-  { value: "intermediate", label: "Intermediate" },
-  { value: "advanced", label: "Advanced" },
-];
+const STAGE_LABELS: Record<Stage, string> = {
+  idle: "Create Draft",
+  preparing: "Preparing upload...",
+  "uploading-pdf": "Uploading PDF...",
+  "uploading-thumbnail": "Uploading thumbnail...",
+  saving: "Saving guide...",
+  done: "Upload complete.",
+};
 
-const languages = [
-  { value: "english", label: "English" },
-  { value: "maori", label: "Māori" },
-  { value: "spanish", label: "Spanish" },
-  { value: "french", label: "French" },
-];
+const categoryOptions = ALL_CATEGORIES.map((category) => ({
+  value: category,
+  label: category,
+}));
 
-function TextAreaField({
-  label,
-  ...props
-}: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string }) {
-  const fieldId = props.id ?? props.name;
+const currencyOptions = SUPPORTED_CURRENCIES.map((currency) => ({
+  value: currency.value,
+  label: currency.label,
+}));
 
-  return (
-    <div>
-      <label
-        htmlFor={fieldId}
-        className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
-      >
-        {label}
-      </label>
-      <textarea
-        id={fieldId}
-        className="min-h-[120px] w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm transition-all placeholder:text-slate-400 focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-        {...props}
-      />
-    </div>
-  );
-}
+type FormFields = {
+  title: string;
+  shortDescription: string;
+  description: string;
+  category: string;
+  price: string;
+  currency: string;
+};
 
-function FileField({
-  label,
-  accept,
-  fileName,
-  onFileChange,
-}: {
-  label: string;
-  accept: string;
-  fileName: string | null;
-  onFileChange: (file: File | null) => void;
-}) {
-  return (
-    <div>
-      <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-        {label}
-      </label>
-      <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 px-6 py-8 transition-all hover:border-brand-300 hover:bg-brand-50/50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-brand-600">
-        <Upload className="h-8 w-8 text-slate-400" />
-        <span className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-300">
-          Click to upload
-        </span>
-        <span className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-          {accept.replace(/\./g, "").toUpperCase()} files only
-        </span>
-        <input
-          type="file"
-          accept={accept}
-          className="hidden"
-          onChange={(e) => onFileChange(e.target.files?.[0] ?? null)}
-        />
-      </label>
-      {fileName && (
-        <p className="mt-2 text-sm text-brand-600 dark:text-brand-400">
-          Selected: {fileName}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function ToggleField({
-  label,
-  checked,
-  onChange,
-}: {
-  label: string;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-}) {
-  return (
-    <label className="flex cursor-pointer items-center justify-between rounded-xl bg-slate-50 px-4 py-3 ring-1 ring-slate-100 dark:bg-slate-900 dark:ring-slate-800">
-      <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
-        {label}
-      </span>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        onClick={() => onChange(!checked)}
-        className={cn(
-          "relative h-6 w-11 rounded-full transition-colors",
-          checked ? "bg-brand-600" : "bg-slate-200 dark:bg-slate-700",
-        )}
-      >
-        <span
-          className={cn(
-            "absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform",
-            checked && "translate-x-5",
-          )}
-        />
-      </button>
-    </label>
-  );
-}
+const initialFields: FormFields = {
+  title: "",
+  shortDescription: "",
+  description: "",
+  category: categoryOptions[0]?.value ?? "",
+  price: "",
+  currency: "USD",
+};
 
 export function UploadGuideForm() {
-  const [coverFile, setCoverFile] = useState<string | null>(null);
-  const [pdfFile, setPdfFile] = useState<string | null>(null);
-  const [tags, setTags] = useState("");
-  const [learningOutcomes, setLearningOutcomes] = useState(["", ""]);
-  const [includedItems, setIncludedItems] = useState(["", ""]);
-  const [allowAffiliates, setAllowAffiliates] = useState(true);
-  const [lifetimeUpdates, setLifetimeUpdates] = useState(true);
-  const [moneyBackGuarantee, setMoneyBackGuarantee] = useState(true);
-  const [message, setMessage] = useState("");
+  const router = useRouter();
+  const [fields, setFields] = useState<FormFields>(initialFields);
+  const [pdfFile, setPdfFile] = useState<File | null>(null);
+  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
+  const [thumbnailPreviewUrl, setThumbnailPreviewUrl] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<GuideFieldErrors>({});
+  const [pdfError, setPdfError] = useState<string | null>(null);
+  const [thumbnailError, setThumbnailError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [stage, setStage] = useState<Stage>("idle");
+  const isSubmitting = stage !== "idle" && stage !== "done";
 
-  function handleListChange(
-    index: number,
-    value: string,
-    setter: React.Dispatch<React.SetStateAction<string[]>>,
-  ) {
-    setter((prev) => prev.map((item, i) => (i === index ? value : item)));
+  // The draft guide is created once and reused across retries so a failed
+  // upload step never produces duplicate guide records.
+  const draftRef = useRef<{ guideId: string; creatorId: string } | null>(null);
+
+  useEffect(() => {
+    if (!thumbnailFile) {
+      setThumbnailPreviewUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(thumbnailFile);
+    setThumbnailPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [thumbnailFile]);
+
+  function updateField<K extends keyof FormFields>(key: K, value: FormFields[K]) {
+    setFields((prev) => ({ ...prev, [key]: value }));
   }
 
-  function handleMockSubmit(action: "publish" | "draft") {
-    setMessage(
-      `Mock ${action === "publish" ? "published" : "draft saved"} successfully. No backend connected.`,
-    );
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    setFormError(null);
+    setFieldErrors({});
+
+    const pdfCheck = validatePdfFile(pdfFile);
+    setPdfError(pdfCheck.valid ? null : pdfCheck.error);
+
+    const thumbnailCheck = validateThumbnailFile(thumbnailFile);
+    setThumbnailError(thumbnailCheck.valid ? null : thumbnailCheck.error);
+
+    if (!pdfCheck.valid || !thumbnailCheck.valid) return;
+
+    const priceRaw = fields.price.trim();
+    const input: CreateGuideInput = {
+      title: fields.title,
+      shortDescription: fields.shortDescription,
+      description: fields.description,
+      category: fields.category,
+      price: priceRaw === "" ? null : Number(priceRaw),
+      currency: fields.currency,
+    };
+
+    try {
+      let draft = draftRef.current;
+      if (!draft) {
+        setStage("preparing");
+        const draftResult = await createDraftGuideForUploadAction(input);
+        if (!draftResult.success) {
+          setFormError(draftResult.error);
+          setFieldErrors(draftResult.fieldErrors ?? {});
+          setStage("idle");
+          return;
+        }
+        draft = { guideId: draftResult.guideId, creatorId: draftResult.creatorId };
+        draftRef.current = draft;
+      }
+
+      const supabase = createBrowserClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      // Path ownership must match the live session — never trust a client-supplied creator id.
+      if (!user?.id || user.id !== draft.creatorId) {
+        setFormError("Your session expired. Please sign in again and retry.");
+        setStage("idle");
+        return;
+      }
+
+      const creatorId = user.id;
+
+      setStage("uploading-pdf");
+      const pdfResult = await uploadGuidePdf(supabase, creatorId, draft.guideId, pdfFile!);
+      if (!pdfResult.success) {
+        setFormError(pdfResult.error);
+        setStage("idle");
+        return;
+      }
+
+      let thumbnailPath: string | undefined;
+      if (thumbnailFile) {
+        setStage("uploading-thumbnail");
+        const thumbnailResult = await uploadGuideThumbnail(
+          supabase,
+          creatorId,
+          draft.guideId,
+          thumbnailFile,
+        );
+        if (!thumbnailResult.success) {
+          // The PDF upload from this batch is now orphaned — remove it
+          // rather than leaving an unreferenced file behind.
+          await deleteGuideFile(supabase, pdfResult.path);
+          setFormError(thumbnailResult.error);
+          setStage("idle");
+          return;
+        }
+        thumbnailPath = thumbnailResult.path;
+      }
+
+      setStage("saving");
+      const attachResult = await attachGuideFilesAction(draft.guideId, {
+        pdfPath: pdfResult.path,
+        ...(thumbnailPath ? { thumbnailPath } : {}),
+      });
+
+      if (!attachResult.success) {
+        await deleteGuideFile(supabase, pdfResult.path);
+        if (thumbnailPath) {
+          await deleteGuideThumbnail(supabase, thumbnailPath);
+        }
+        setFormError(attachResult.error);
+        setStage("idle");
+        return;
+      }
+
+      setStage("done");
+      router.push(`/dashboard/creator/guides/${draft.guideId}`);
+    } catch {
+      setFormError("Something went wrong while uploading. Please try again.");
+      setStage("idle");
+    }
   }
 
   return (
@@ -164,154 +208,125 @@ export function UploadGuideForm() {
 
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-          Upload New Guide
+          Create a New Guide
         </h1>
         <p className="mt-2 text-slate-600 dark:text-slate-400">
-          Add a new digital guide to your store. Mock upload only.
+          Your guide is saved as a draft — you can edit, preview, and publish it
+          from its management page once your files are uploaded.
         </p>
       </div>
 
       <form
-        className="space-y-8 rounded-2xl bg-white p-6 shadow-md shadow-slate-200/60 ring-1 ring-slate-100 dark:bg-slate-900 dark:ring-slate-800 sm:p-8"
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleMockSubmit("publish");
-        }}
+        onSubmit={handleSubmit}
+        className="space-y-6 rounded-2xl bg-white p-6 shadow-md shadow-slate-200/60 ring-1 ring-slate-100 dark:bg-slate-900 dark:ring-slate-800 sm:p-8"
+        aria-busy={isSubmitting}
       >
         <div className="grid gap-5 sm:grid-cols-2">
-          <AuthField label="Guide Title" name="title" placeholder="Enter guide title" required />
-          <AuthSelect label="Category" name="category" options={categories} defaultValue="business" />
+          <AuthField
+            label="Guide Title"
+            name="title"
+            placeholder="Enter guide title"
+            value={fields.title}
+            onChange={(e) => updateField("title", e.target.value)}
+            error={fieldErrors.title}
+            required
+            disabled={isSubmitting}
+          />
+          <AuthSelect
+            label="Category"
+            name="category"
+            options={categoryOptions}
+            value={fields.category}
+            onChange={(e) => updateField("category", e.target.value)}
+            required
+            disabled={isSubmitting}
+          />
         </div>
 
         <AuthField
           label="Short Description"
           name="shortDescription"
-          placeholder="Brief summary for listings"
-          required
+          placeholder="Brief summary shown on guide cards"
+          value={fields.shortDescription}
+          onChange={(e) => updateField("shortDescription", e.target.value)}
+          error={fieldErrors.shortDescription}
+          disabled={isSubmitting}
         />
 
-        <TextAreaField
+        <AuthTextArea
           label="Full Description"
-          name="fullDescription"
+          name="description"
           placeholder="Detailed description of your guide"
-          required
+          value={fields.description}
+          onChange={(e) => updateField("description", e.target.value)}
+          error={fieldErrors.description}
+          disabled={isSubmitting}
         />
 
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2">
           <AuthField
-            label="Price ($)"
+            label="Price"
             name="price"
             type="number"
             min="0"
             step="0.01"
             placeholder="49.00"
-            required
+            value={fields.price}
+            onChange={(e) => updateField("price", e.target.value)}
+            error={fieldErrors.price}
+            disabled={isSubmitting}
           />
-          <AuthSelect label="Difficulty" name="difficulty" options={difficulties} defaultValue="beginner" />
-          <AuthSelect label="Language" name="language" options={languages} defaultValue="english" />
+          <AuthSelect
+            label="Currency"
+            name="currency"
+            options={currencyOptions}
+            value={fields.currency}
+            onChange={(e) => updateField("currency", e.target.value)}
+            disabled={isSubmitting}
+          />
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <FileField
-            label="Cover Image Upload"
-            accept="image/*"
-            fileName={coverFile}
-            onFileChange={(file) => setCoverFile(file?.name ?? null)}
+            label="Guide PDF"
+            accept="application/pdf,.pdf"
+            file={pdfFile}
+            onChange={setPdfFile}
+            error={pdfError}
+            hint="Required. PDF only, up to 100 MB."
+            required
+            disabled={isSubmitting}
           />
           <FileField
-            label="PDF Upload"
-            accept=".pdf"
-            fileName={pdfFile}
-            onFileChange={(file) => setPdfFile(file?.name ?? null)}
+            label="Thumbnail (optional)"
+            accept="image/jpeg,image/png,image/webp"
+            file={thumbnailFile}
+            onChange={setThumbnailFile}
+            error={thumbnailError}
+            hint="JPG, PNG, or WEBP, up to 5 MB."
+            previewUrl={thumbnailPreviewUrl}
+            disabled={isSubmitting}
           />
         </div>
 
-        <AuthField
-          label="Tags"
-          name="tags"
-          placeholder="ai, business, marketing (comma separated)"
-          value={tags}
-          onChange={(e) => setTags(e.target.value)}
-        />
+        <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600 ring-1 ring-slate-100 dark:bg-slate-800/50 dark:text-slate-400 dark:ring-slate-800">
+          Your guide stays a draft until you publish it from its management
+          page, so there&apos;s no rush — you can keep editing everything
+          after this step.
+        </p>
 
-        <AuthField
-          label="Affiliate Commission %"
-          name="commission"
-          type="number"
-          min="0"
-          max="100"
-          placeholder="30"
-          defaultValue="30"
-        />
-
-        <div className="space-y-3">
-          <ToggleField label="Allow Affiliates" checked={allowAffiliates} onChange={setAllowAffiliates} />
-          <ToggleField label="Lifetime Updates" checked={lifetimeUpdates} onChange={setLifetimeUpdates} />
-          <ToggleField
-            label="Money Back Guarantee"
-            checked={moneyBackGuarantee}
-            onChange={setMoneyBackGuarantee}
-          />
-        </div>
-
-        <div>
-          <label className="mb-3 block text-sm font-medium text-slate-700 dark:text-slate-300">
-            Learning Outcomes
-          </label>
-          <div className="space-y-2">
-            {learningOutcomes.map((outcome, index) => (
-              <input
-                key={index}
-                value={outcome}
-                onChange={(e) =>
-                  handleListChange(index, e.target.value, setLearningOutcomes)
-                }
-                placeholder={`Outcome ${index + 1}`}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm shadow-sm focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-              />
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <label className="mb-3 block text-sm font-medium text-slate-700 dark:text-slate-300">
-            What&apos;s Included
-          </label>
-          <div className="space-y-2">
-            {includedItems.map((item, index) => (
-              <input
-                key={index}
-                value={item}
-                onChange={(e) =>
-                  handleListChange(index, e.target.value, setIncludedItems)
-                }
-                placeholder={`Included item ${index + 1}`}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm shadow-sm focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-              />
-            ))}
-          </div>
-        </div>
-
-        {message && (
-          <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-700 ring-1 ring-brand-100 dark:bg-brand-950 dark:text-brand-400">
-            {message}
+        {formError && (
+          <p role="alert" className="text-sm text-danger">
+            {formError}
           </p>
         )}
 
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Button type="submit" size="lg" className="flex-1">
-            Publish
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="lg"
-            className="flex-1"
-            onClick={() => handleMockSubmit("draft")}
-          >
-            Save Draft
-          </Button>
-        </div>
+        <Button type="submit" size="lg" disabled={isSubmitting}>
+          {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+          <span role="status" aria-live="polite">
+            {STAGE_LABELS[stage]}
+          </span>
+        </Button>
       </form>
     </div>
   );
