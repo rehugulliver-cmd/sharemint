@@ -1,21 +1,32 @@
 /**
- * Platform fee configuration.
- *
- * ShareMint has not finalized a commission rate. Read from
- * SHAREMINT_PLATFORM_FEE_BPS (0–10000). Default is 0 — a deliberate
- * placeholder, not a business decision. Do not hard-code a rate elsewhere.
+ * ShareMint platform fee — fixed at 10% (1000 bps).
+ * Creators cannot change this. Env overrides are intentionally ignored.
  */
-const DEFAULT_PLATFORM_FEE_BPS = 0;
+export const SHAREMINT_PLATFORM_FEE_BPS = 1000;
 
+/**
+ * Affiliate commission may not consume ShareMint's platform fee.
+ * Max = 100% − 10% platform = 90% (9000 bps).
+ */
+export const MAX_AFFILIATE_COMMISSION_BPS =
+  10_000 - SHAREMINT_PLATFORM_FEE_BPS;
+
+/** Always returns ShareMint's fixed 10% platform fee in basis points. */
 export function getPlatformFeeBps(): number {
-  const raw = process.env.SHAREMINT_PLATFORM_FEE_BPS?.trim();
-  if (!raw) return DEFAULT_PLATFORM_FEE_BPS;
+  return SHAREMINT_PLATFORM_FEE_BPS;
+}
 
-  const parsed = Number.parseInt(raw, 10);
-  if (!Number.isSafeInteger(parsed) || parsed < 0 || parsed > 10_000) {
-    throw new Error(
-      "SHAREMINT_PLATFORM_FEE_BPS must be an integer between 0 and 10000.",
-    );
+export function assertAffiliateCommissionBps(
+  bps: number,
+): { ok: true } | { ok: false; error: string } {
+  if (!Number.isSafeInteger(bps) || bps < 0) {
+    return { ok: false, error: "Affiliate commission must be a non-negative integer." };
   }
-  return parsed;
+  if (bps > MAX_AFFILIATE_COMMISSION_BPS) {
+    return {
+      ok: false,
+      error: `Affiliate commission cannot exceed ${MAX_AFFILIATE_COMMISSION_BPS / 100}% so ShareMint retains its fixed 10% platform fee.`,
+    };
+  }
+  return { ok: true };
 }
